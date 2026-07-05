@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>INSIDE THE SEASON — black &amp; white wireframe</title>
+<style>
+  :root{
+    --bg:#ffffff; --ink:#111111; --line:#111111; --mid:#777777; --light:#f2f2f2; --panel:#e8e8e8;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .tag{
+    display:inline-block; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--mid); border:1px solid var(--mid); padding:3px 8px; border-radius:2px; margin-bottom:10px;
+  }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
+  section{ padding:72px 0; border-bottom:1px dashed #ccc; }
+  section:last-of-type{ border-bottom:none; }
+  h1{ font-size:44px; line-height:1.1; margin:0 0 16px; font-weight:700; }
+  h2{ font-size:30px; line-height:1.2; margin:0 0 16px; font-weight:700; }
+  h3{ font-size:19px; margin:0 0 8px; font-weight:700; }
+  p{ font-size:16px; line-height:1.6; color:#222; margin:0 0 14px; }
+  ul{ margin:0 0 14px; padding-left:20px; }
+  li{ font-size:16px; line-height:1.6; margin-bottom:4px; }
+  .center{ text-align:center; }
+  .maxw{ max-width:680px; }
+  .mx-auto{ margin-left:auto; margin-right:auto; }
+  .photo{
+    background:repeating-linear-gradient(45deg,var(--light),var(--light) 10px,#fff 10px,#fff 20px);
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--mid); font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .btn{
+    display:inline-block; border:1px solid var(--ink); color:var(--ink); background:#fff;
+    padding:14px 28px; font-size:14px; letter-spacing:.06em; text-transform:uppercase; font-weight:700;
+    text-decoration:none;
+  }
+  .cta-note{ font-size:11px; color:var(--mid); margin-top:8px; letter-spacing:.04em; }
+
+  /* HERO */
+  .hero{ padding-top:56px; }
+  .hero-photo{ height:460px; margin-bottom:0; }
+  .hero-copy{ padding:48px 0 0; text-align:center; }
+  .eyebrow{ font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--mid); margin-bottom:14px; }
+
+  /* GRID: what's inside */
+  .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:32px; }
+  .card{ border:1px solid #ccc; padding:24px; }
+  .card .num{ font-size:12px; color:var(--mid); margin-bottom:10px; letter-spacing:.08em; }
+
+  /* differentiator two-col */
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+
+  /* about */
+  .about-grid{ display:grid; grid-template-columns:340px 1fr; gap:48px; align-items:start; }
+  .cred-list{ list-style:none; padding:0; margin-top:20px; border-top:1px solid #ccc; }
+  .cred-list li{ padding:10px 0; border-bottom:1px solid #ccc; font-size:15px; }
+
+  /* format */
+  .format-row{ display:flex; gap:24px; margin:24px 0; }
+  .format-block{ flex:1; border:1px solid #ccc; padding:20px; text-align:center; }
+  .format-block .time{ font-size:22px; font-weight:700; margin-bottom:6px; }
+
+  /* membership */
+  .plans{ display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:32px; }
+  .plan{ border:1px solid var(--ink); padding:32px; }
+  .plan.featured{ border-width:2px; position:relative; }
+  .plan .badge{ position:absolute; top:-12px; left:32px; background:#fff; padding:0 8px; font-size:11px; letter-spacing:.1em; text-transform:uppercase; border:1px solid var(--ink); }
+  .price{ font-size:32px; font-weight:700; margin:18px 0; }
+  .price span{ font-size:14px; font-weight:400; color:var(--mid); }
+
+  /* notice */
+  .notice{ border:1px solid var(--ink); background:var(--light); padding:24px 28px; }
+
+  /* testimonials */
+  .test-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:24px; }
+  .test-card{ border:1px solid #ccc; padding:20px; }
+  .test-card .stars{ letter-spacing:2px; margin-bottom:10px; color:var(--mid); }
+  .avatar-row{ display:flex; align-items:center; gap:10px; margin-top:14px; }
+  .avatar{ width:36px; height:36px; border-radius:50%; background:var(--panel); border:1px solid #ccc; }
+
+  /* faq */
+  .faq-item{ border-bottom:1px solid #ccc; padding:18px 0; }
+  .faq-q{ font-weight:700; font-size:16px; display:flex; justify-content:space-between; }
+  .faq-a{ margin-top:8px; color:#333; }
+
+  /* final cta */
+  .final{ text-align:center; padding:96px 0; }
+  .final .photo{ height:380px; margin-top:40px; }
+
+  /* footer */
+  footer{ padding:40px 0; text-align:center; }
+  footer p{ font-size:12px; color:var(--mid); }
+
+  @media (max-width:800px){
+    .grid-3,.two-col,.about-grid,.plans,.test-row{ grid-template-columns:1fr; }
+    h1{ font-size:32px; }
+  }
+</style>
+</head>
+<body>
+
+<div style="background:#111;color:#fff;text-align:center;padding:8px;font-size:12px;letter-spacing:.05em;">
+  BLACK &amp; WHITE WIREFRAME — INSIDE THE SEASON (layout + structure, not final design)
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="photo hero-photo">PHOTO / VIDEO LOOP — backstage wedding weekend</div>
+    <div class="hero-copy maxw mx-auto">
+      <div class="eyebrow">Inside the Season</div>
+      <h1>Behind the scenes of wedding photography in Europe</h1>
+      <p>Weekly live conversations after real weddings across Europe — honest insights into the process, decisions, atmosphere, and the reality behind destination wedding photography.</p>
+      <a class="btn" href="#">Join on Patreon</a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section>
+  <div class="wrap">
+    <div class="two-col">
+      <div class="photo" style="height:340px;">PHOTO — Zoom session / notes</div>
+      <div>
+        <div class="tag">Intro</div>
+        <h2>Backstage access to wedding season</h2>
+        <p>After every wedding, Tania hosts a live Zoom session where she shares:</p>
+        <ul>
+          <li>how the wedding weekend went,</li>
+          <li>how creative decisions were made in the moment,</li>
+          <li>how communication with clients was built,</li>
+          <li>what shaped the final images,</li>
+          <li>what the real work of a wedding photographer looks like during active season.</li>
+        </ul>
+        <p>Not just the result — the whole process of building a wedding story: from the atmosphere of the day to the final delivery of photographs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section>
+  <div class="wrap">
+    <div class="tag center" style="display:block;text-align:center;">What's Inside</div>
+    <h2 class="center">What happens inside the season</h2>
+    <div class="grid-3">
+      <div class="card"><div class="num">01</div><h3>Weekly Zoom Sessions</h3><p>Weekly live meetups after real weddings.</p></div>
+      <div class="card"><div class="num">02</div><h3>Wedding Breakdowns</h3><p>Atmosphere, light, timing, creative flow, and real situations from the day.</p></div>
+      <div class="card"><div class="num">03</div><h3>Creative Decisions</h3><p>Real-time decisions: adapting to circumstances, people, and atmosphere.</p></div>
+      <div class="card"><div class="num">04</div><h3>Client Experience</h3><p>Working with international clients and communication around the wedding weekend.</p></div>
+      <div class="card"><div class="num">05</div><h3>Editing & Storytelling</h3><p>Image selection, gallery pacing, mood, storytelling.</p></div>
+      <div class="card"><div class="num">06</div><h3>Live Q&A</h3><p>Ask questions directly during Zoom sessions.</p></div>
+    </div>
+    <div class="card" style="margin-top:32px;"><div class="num">07</div><h3>Backstage Access</h3><p>Photos, notes, backstage moments, and live observations from wedding season.</p></div>
+  </div>
+</section>
+
+<!-- DIFFERENTIATOR -->
+<section>
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <div class="tag">Why It Matters</div>
+        <h2>There's a lot more behind every wedding than beautiful photos</h2>
+        <p>Behind every wedding, there's:</p>
+        <ul>
+          <li>dozens of in-the-moment decisions,</li>
+          <li>adapting to new conditions,</li>
+          <li>working with people and emotions,</li>
+          <li>atmosphere, storytelling, quick reactions, creative intuition.</li>
+        </ul>
+        <p>Inside the Season opens up a process that usually stays invisible.</p>
+      </div>
+      <div class="photo" style="height:340px;">PHOTO — behind-the-scenes moment</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT TANIA -->
+<section>
+  <div class="wrap">
+    <div class="tag">About Tania</div>
+    <h2>About Tania</h2>
+    <div class="about-grid">
+      <div class="photo" style="height:420px;">PHOTO — portrait of Tania</div>
+      <div>
+        <p>Tania is a destination wedding photographer shooting in France, Italy, Greece, and other locations across Europe.</p>
+        <p>She specializes in:</p>
+        <ul>
+          <li>multi-day weddings,</li>
+          <li>editorial storytelling,</li>
+          <li>destination celebrations,</li>
+          <li>intimate wedding experiences for international clients.</li>
+        </ul>
+        <ul class="cred-list">
+          <li>Weddings across Europe</li>
+          <li>International clientele</li>
+          <li>Multi-day destination wedding experience</li>
+          <li>Editorial & documentary approach</li>
+          <li>Featured in wedding publications</li>
+          <li>Limited number of weddings per season</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMAT -->
+<section>
+  <div class="wrap">
+    <div class="tag">Format</div>
+    <h2>Format of the sessions</h2>
+    <p>One Zoom call per week.</p>
+    <div class="format-row">
+      <div class="format-block"><div class="time">45–60 min</div>Breakdown of the latest wedding / topic of the week</div>
+      <div class="format-block"><div class="time">15–20 min</div>Live Q&A</div>
+    </div>
+    <p style="text-align:center;color:var(--mid);font-size:14px;">All Zoom sessions are saved as replays for Patreon members.</p>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section>
+  <div class="wrap">
+    <div class="tag center" style="display:block;text-align:center;">Membership</div>
+    <h2 class="center">Membership options</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Season Access</h3>
+        <p style="color:var(--mid);">For those who want to follow the season and be part of the live conversations.</p>
+        <div class="price">€100 <span>/ month</span></div>
+        <ul>
+          <li>weekly Zoom calls</li>
+          <li>live Q&A</li>
+          <li>backstage posts</li>
+          <li>replay access to every session</li>
+        </ul>
+        <a class="btn" href="#" style="width:100%;text-align:center;">Join</a>
+      </div>
+      <div class="plan featured">
+        <div class="badge">Limited spots</div>
+        <h3>Private Access</h3>
+        <p style="color:var(--mid);">A more personal way to be part of the season.</p>
+        <div class="price">€500 <span>/ month</span></div>
+        <ul>
+          <li>everything from Season Access</li>
+          <li>a personal portfolio review</li>
+          <li>signature presets</li>
+          <li>posing guide</li>
+          <li>film photography workflow</li>
+        </ul>
+        <p style="font-size:12px;color:var(--mid);margin-top:10px;">Spots are limited — Tania can only take on a small number of portfolio reviews each season. Reviews are available for 2–3 people at a time, in a 45-minute Zoom session.</p>
+        <a class="btn" href="#" style="width:100%;text-align:center;">Apply</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICE -->
+<section>
+  <div class="wrap">
+    <div class="notice">
+      <h3>Important</h3>
+      <p>It's best to subscribe via desktop. Patreon may add an extra fee if you pay through the App Store.</p>
+      <ul>
+        <li>open Patreon in a browser,</li>
+        <li>or subscribe from desktop.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="wrap">
+    <div class="tag center" style="display:block;text-align:center;">Testimonials</div>
+    <h2 class="center">Testimonials</h2>
+    <div class="test-row">
+      <div class="test-card"><div class="stars">★★★★★</div><p>"Placeholder for member testimonial #1"</p><div class="avatar-row"><div class="avatar"></div><span>Name, role</span></div></div>
+      <div class="test-card"><div class="stars">★★★★★</div><p>"Placeholder for member testimonial #2"</p><div class="avatar-row"><div class="avatar"></div><span>Name, role</span></div></div>
+      <div class="test-card"><div class="stars">★★★★★</div><p>"Placeholder for member testimonial #3"</p><div class="avatar-row"><div class="avatar"></div><span>Name, role</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap maxw mx-auto">
+    <div class="tag center" style="display:block;text-align:center;">FAQ</div>
+    <h2 class="center">Frequently Asked Questions</h2>
+    <div>
+      <div class="faq-item"><div class="faq-q">Will the sessions be recorded? <span>+</span></div><div class="faq-a">Yes, every Zoom session is saved for Patreon members.</div></div>
+      <div class="faq-item"><div class="faq-q">What if I can't join live? <span>+</span></div><div class="faq-a">The replay will be available after the session.</div></div>
+      <div class="faq-item"><div class="faq-q">How often are the Zoom calls? <span>+</span></div><div class="faq-a">Roughly once a week during active wedding season.</div></div>
+      <div class="faq-item"><div class="faq-q">Is this only for wedding photographers? <span>+</span></div><div class="faq-a">It will be especially valuable for photographers who want a deeper understanding of the wedding photography process from the inside.</div></div>
+      <div class="faq-item"><div class="faq-q">What language are the sessions in? <span>+</span></div><div class="faq-a">English.</div></div>
+      <div class="faq-item"><div class="faq-q">How does the portfolio review work? <span>+</span></div><div class="faq-a">Arranged individually after subscribing to Private Access. Limited to 2–3 people per season, 45 minutes each, at a time that works for you.</div></div>
+      <div class="faq-item"><div class="faq-q">Can I cancel my subscription? <span>+</span></div><div class="faq-a">Yes, anytime.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap maxw mx-auto">
+    <h2>You see the photographs online.<br>Here — the stories, decisions, and process behind them.</h2>
+    <p>Every week — a new wedding, new people, a new atmosphere, and a new creative experience.</p>
+    <a class="btn" href="#">Join the season</a>
+    <div class="photo">PHOTO / VIDEO — collage from weddings across Europe</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>INSIDE THE SEASON · Patreon · Instagram · Contact — wireframe footer placeholder</p>
+  </div>
+</footer>
+
+</body>
+</html>
